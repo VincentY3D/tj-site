@@ -10,6 +10,44 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const isReduced = () => reduceMotion.matches;
 
+  /* Page loader ------------------------------------------------------------- */
+  const loader = document.getElementById("loader");
+
+  if (loader) {
+    const fill = loader.querySelector(".loader-fill");
+    const percent = loader.querySelector(".loader-percent");
+    const minDuration = isReduced() ? 300 : 1000;
+    const maxDuration = isReduced() ? 900 : 2600;
+    const start = performance.now();
+    let loaded = document.readyState === "complete";
+
+    window.addEventListener("load", () => { loaded = true; }, { once: true });
+
+    const finish = () => {
+      loader.classList.add("is-done");
+      window.setTimeout(() => loader.remove(), 700);
+    };
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / minDuration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      let value = loaded ? eased * 100 : Math.min(92, eased * 100);
+      if (elapsed >= maxDuration) value = 100;
+
+      if (fill) fill.style.transform = `scaleX(${value / 100})`;
+      if (percent) percent.textContent = String(Math.round(value)).padStart(2, "0");
+
+      if (value >= 100) {
+        finish();
+        return;
+      }
+      window.requestAnimationFrame(tick);
+    };
+
+    window.requestAnimationFrame(tick);
+  }
+
   /* Theme ------------------------------------------------------------------ */
   const themeToggle = document.querySelector(".theme-toggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
