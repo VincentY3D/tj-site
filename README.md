@@ -2,15 +2,6 @@
 
 Modernizacja strony jankowski.team. Ten sam układ i treści, nowa warstwa wizualna: jasny motyw domyślnie + przełącznik trybu ciemnego.
 
-## Podgląd
-
-```bash
-cd jankowski-2027
-python3 -m http.server 8000
-```
-
-Otwórz `http://localhost:8000` (na Windows: zwykły podgląd `index.html` też działa).
-
 ## Pliki
 
 - `index.html` — strona główna
@@ -19,8 +10,6 @@ Otwórz `http://localhost:8000` (na Windows: zwykły podgląd `index.html` też 
 - `main.js` — przełącznik motywu, menu mobilne, animacje, marquee, lightbox
 - `img/`, `img2/` — oryginalne zdjęcia realizacji (skopiowane z obecnej strony)
 - `favicon.ico`
-
-Oryginał (HTML/CSS/JS sprzed modernizacji) leży obok w `../jankowski-original/`.
 
 ## Motywy
 
@@ -38,6 +27,3 @@ Oryginał (HTML/CSS/JS sprzed modernizacji) leży obok w `../jankowski-original/
 - Galeria z lightboxem (klawiatura: ← → Esc).
 - Poprawione SEO: canonical, Open Graph, poprawiony JSON-LD (`PostalAddress`, bez błędu składni).
 
-## Publikacja na GitHub Pages
-
-Wgraj zawartość tego folderu do repozytorium i włącz GitHub Pages (Settings → Pages). Strona jest statyczna — bez build-stepu.
