@@ -1,219 +1,326 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
 
-  <title>Team Jankowski | Firma ogolnoremontowa</title>
- <meta name="description" content="Firma ogólnoremontowa w Starogardzie Gdańskim. Remonty mieszkań, wykończenia wnętrz, malowanie i usługi budowlane. Solidnie i terminowo.">
-
-  <link rel="canonical" href="https://example.com/page-url">
+  <title>Team Jankowski — Firma ogólnoremontowa | Starogard Gdański</title>
+  <meta name="description" content="Firma ogólnoremontowa w Starogardzie Gdańskim i okolicach. Remonty mieszkań, wykończenia wnętrz, glazura, malowanie, ocieplenia i usługi budowlane. Od 2003 roku, rodzinnie i terminowo.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jankowski.team/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Primary Keyword – Brand Name">
-  <meta property="og:description" content="Short engaging summary.">
-  <meta property="og:image" content="https://example.com/image.jpg">
-  <meta property="og:url" content="https://example.com/page-url">
+  <meta property="og:title" content="Team Jankowski — Firma ogólnoremontowa">
+  <meta property="og:description" content="Remonty, wykończenia wnętrz i prace budowlane w Starogardzie Gdańskim i okolicach. Firma rodzinna od 2003 roku.">
+  <meta property="og:image" content="https://jankowski.team/img/hero.jpeg">
+  <meta property="og:url" content="https://jankowski.team/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
 
-  <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="https://use.typekit.net/xrk0xzj.css">
-  <link rel="stylesheet" href="scrollImages.css">
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Scripts -->
-  <script src="script.js" defer></script>
-  <script src="scroll.js" defer></script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("tj-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "Jankowski.team",
-  "url": "https://jankowski.team/",
-  "telephone": "+48 792 297 688",
-  "image": "img/hero.webp",
-  "description": "Firma remontowo-budowlana w Starogardzie Gdańskim. Wykonujemy remonty mieszkań i domów, łazienki, glazurę, malowanie, ocieplenia oraz wykończenia pod klucz.",
-  "address": {
-    "@type": "Starogard Gdański",
-    "addressLocality": "Starogard Gdański",
-    "postalCode": "83-200",
-    "addressCountry": "PL"
-  },
-  "areaServed": [
-    "Starogard Gdański",
-    "Tczew",
-    "Skarszewy",
-    "Pelplin",
-    "Kociewie"
-  ],
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "53.963",
-    "longitude": "18.526"
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ],
-      "opens": "07:00",
-      "closes": "17:00"
-    }
-  ],
-}
-</script>
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Team Jankowski",
+    "url": "https://jankowski.team/",
+    "telephone": "+48 792 297 688",
+    "image": "https://jankowski.team/img/hero.jpeg",
+    "description": "Firma remontowo-budowlana w Starogardzie Gdańskim. Remonty mieszkań i domów, łazienki, glazura, malowanie, ocieplenia oraz wykończenia pod klucz.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Starogard Gdański",
+      "postalCode": "83-200",
+      "addressCountry": "PL"
+    },
+    "areaServed": ["Starogard Gdański", "Tczew", "Skarszewy", "Pelplin", "Kociewie"],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "53.963",
+      "longitude": "18.526"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-    <nav>
-        <a href="index.html">
-            <p style="font-weight: 800;">TEAM JANKOWSKI</p>
-        </a>
-        <div class="container">
-            <a href="#services-section">Usługi</a>
-            <a href="gallery.html">Galeria</a>
-            <a href="#contactSection" id="contactBtn">Kontakt</a>
-        </div>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Team Jankowski — strona główna">
+      <span class="brand-mark" aria-hidden="true">TJ</span>
+      <span class="brand-name">Team Jankowski</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Nawigacja główna">
+      <a href="#uslugi">Usługi</a>
+      <a href="gallery.html">Galeria</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
 
-    <button id="backToTop">^</button>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Włącz tryb ciemny" aria-pressed="false">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
 
-    <section>   <!-- Hero section -->
-        <div id="hero">
-            <h1>Team Jankowski</h1>
-            <p><span>Kompleksowe usługi remontowe</span></p>
-            <button id="cta">Skontaktuj się</button>
-        </div>
-    </section>
-
-      <section>   <!-- Testimonial -->
-        <div id="testimonial">
-            <h2 id="t1">
-                Jesteśmy firmą rodzinną i doświadczoną w branży ogólnobudowlanej od 2003 roku. Pracujemy w Starogardzie Gdańskim i okolicach. Każde zlecenie traktujemy indywidualnie, fachowo, czysto, starannie i w terminie.
-            </h2>
-        </div>
-    </section>
-
-    <section id="infoSection">  <!-- Services -->
-        <div class="container" id="info">
-            <div id="infoText">
-                <h2>Wykończenia wnętrz</h2>
-                <p>Oferujemy kompleksowe wykończenia wnętrz, w tym gładzenie ścian, malowanie, tapetowanie, wykonywanie tynków dekoracyjnych oraz profesjonalne układanie podłóg.</p>
-            </div>
-            <div class="infoImage" id="img1"></div>
-        </div>
-        
-        <div class="container" id="info2">
-            <div class="infoImage" id="img2"></div>
-            <div id="infoText">
-                <h2>Usługi glazurnicze</h2>
-                <p>Świadczymy kompleksowe usługi glazurnicze, obejmujące układanie płytek ceramicznych, gresu oraz mozaiki w kuchniach, łazienkach i innych pomieszczeniach.</p>
-            </div>
-        </div>
-
-        <div class="container" id="info">
-            <div id="infoText">
-                <h2>Prace ogólnoremontowe</h2>
-                <p>Wykonujemy kompleksowe prace ogólnoremontowe, obejmujące modernizację i odświeżanie wnętrz, naprawy instalacji, wymianę podłóg oraz malowanie i wykończenie ścian.</p>
-            </div>
-            <div class="infoImage" id="img3"></div>
-        </div>
-    </section>
-
-<section id="services-section">
-  <div class="services-list">
-    <div class="services-column">
-      <div class="service-box"><p>Ogrodzenia</p></div>
-      <div class="service-box"><p>Ocieplenia budynków</p></div>
-      <div class="service-box"><p>Ocieplenia i adaptacja poddaszy</p></div>
-      <div class="service-box"><p>Prace glazurnicze</p></div>
-      <div class="service-box"><p>Kompleksowe remonty łazienek</p></div>
-      <div class="service-box"><p>Szpachlowanie, gipsowanie</p></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-btn__text">Menu</span>
+        <span class="menu-btn__icon" aria-hidden="true"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="services-column">
-      <div class="service-box"><p>Tapetowanie</p></div>
-      <div class="service-box"><p>Malowanie</p></div>
-      <div class="service-box"><p>Układanie podłóg, paneli, parkietów, winyli</p></div>
-      <div class="service-box"><p>Montaż drzwi</p></div>
-      <div class="service-box"><p>Wykończenia pod klucz</p></div>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav aria-label="Menu mobilne">
+      <a href="#uslugi">Usługi <span>01</span></a>
+      <a href="gallery.html">Galeria <span>02</span></a>
+      <a href="#kontakt">Kontakt <span>03</span></a>
+    </nav>
+    <div class="menu-foot">
+      <a href="mailto:p.jan.jankowski@gmail.com">p.jan.jankowski@gmail.com</a>
+      <a href="tel:+48792297688">+48 792 297 688</a>
+      <p>Starogard Gdański i okolice<br>Pon–Pt, 7:00–17:00</p>
     </div>
   </div>
-</section>
 
-    <section class="scroll-section">
-        <div class="scroll-track" id="scrollTrack">
-      
-            <div class="card" id="img1"></div>
-            <div class="card" id="img2"></div>
-            <div class="card" id="img3"></div>
-            <div class="card" id="img4"></div>
-            <div class="card" id="img5"></div>
-            <div class="card" id="img6"></div>
-            <div class="card" id="img7"></div>
-            <div class="card" id="img8"></div>
-            <div class="card" id="img9"></div>
-            <div class="card" id="img10"></div>
-            <div class="card" id="img11"></div>
-            <div class="card" id="img12"></div>
-            <div class="card" id="img13"></div>
-            <div class="card" id="img14"></div>
-            <div class="card" id="img15"></div>
-            <div class="card" id="img16"></div>
-            <div class="card" id="img17"></div>
-            <div class="card" id="img18"></div>
-            <div class="card" id="img19"></div>
-            <div class="card" id="img20"></div>
-            <div class="card" id="img21"></div>
-            <div class="card" id="img22"></div>
-      
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="start">
+      <div class="hero-media">
+        <img src="img/hero.jpeg" alt="" fetchpriority="high">
+      </div>
+
+      <div class="container hero-inner">
+        <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Firma ogólnoremontowa · Starogard Gdański</p>
+
+        <h1 class="hero-title">
+          <span class="line"><span>Team</span></span>
+          <span class="line"><span>Jankowski</span></span>
+        </h1>
+
+        <p class="hero-sub">Kompleksowe usługi remontowe — od pojedynczej poprawki po wykończenie pod klucz.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#kontakt">Skontaktuj się <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="gallery.html">Zobacz realizacje</a>
         </div>
-    </section>
 
-    <section>   <!-- Testimonial -->
-        <div id="testimonial">
-            <h2 id="t1">
-                “Remont poszedł naprawdę sprawnie. Wszystko zrobione solidnie, bez kombinowania i na czas. Super kontakt i fajna ekipa — zdecydowanie polecam”
-            </h2>
-            <p style="color: #977c49;">Anna</p>
+        <div class="hero-meta">
+          <div><span>Od</span><strong>2003</strong></div>
+          <div><span>Obszar</span><strong>Starogard Gdański</strong></div>
+          <div><span>Telefon</span><a href="tel:+48792297688">792 297 688</a></div>
         </div>
+      </div>
+
+      <p class="scroll-cue" aria-hidden="true">Przewiń</p>
     </section>
 
-    <section id="contactSection">   <!-- Contact -->
-        <div id="testimonial" 
-        style="margin-top: -40vh; margin-bottom: -20vh;">
-            <h2>
-                Napisz do nas
-            </h2>
-            <p>
-                <br><span style="font-weight: 700;">p.jan.jankowski@gmail.com</span>
-                <br><br>Przemyslaw <span style="font-weight: 700;">516 132 240</span>
-                <br>Krystian <span style="font-weight: 700;">792 297 688</span>
-                <br>Bartosz <span style="font-weight: 700;">793 962 814</span>
-            </p>
+    <!-- O firmie -->
+    <section class="section">
+      <div class="container intro-grid">
+        <p class="eyebrow" data-reveal><span class="num">01</span> O firmie</p>
+
+        <h2 class="statement" data-reveal>Jesteśmy firmą rodzinną i doświadczoną w branży ogólnobudowlanej od 2003 roku. Pracujemy w Starogardzie Gdańskim i okolicach. Każde zlecenie traktujemy indywidualnie, fachowo, czysto, starannie i w terminie.</h2>
+
+        <div class="intro-aside">
+          <dl class="intro-fact" data-reveal>
+            <dt>Doświadczenie</dt>
+            <dd>Od 2003 roku</dd>
+          </dl>
+          <dl class="intro-fact" data-reveal>
+            <dt>Zasięg</dt>
+            <dd>Starogard Gdański i okolice</dd>
+          </dl>
+          <dl class="intro-fact" data-reveal>
+            <dt>Charakter</dt>
+            <dd>Firma rodzinna</dd>
+          </dl>
         </div>
+      </div>
     </section>
 
-    <section id="footer">
-        <footer>
-            <hr style="margin: 128px 0;
-            border-color: rgba(0, 0, 0, 0.1);
-            border-left: none;">
+    <!-- Usługi: trzy filary -->
+    <section class="features section" id="uslugi">
+      <div class="container section-head">
+        <p class="eyebrow" data-reveal><span class="num">02</span> Usługi</p>
+        <h2 class="section-title" data-reveal>Od wnętrza po elewację.</h2>
+      </div>
 
-            <p>TEAM <br> JANKOWSKI</p>
-            <p id="copyright">
-            © Copyright 2026 TEAM JANKOWSKI
-             - Wykonanie: Y3.DESIGN</p>
-        </footer>
+      <article class="feature container">
+        <figure class="feature-media" data-reveal>
+          <img src="img/ww.jpeg" alt="Wykończenie wnętrza wykonane przez Team Jankowski" loading="lazy">
+        </figure>
+        <div class="feature-copy" data-reveal>
+          <span class="feature-num">01</span>
+          <h3>Wykończenia wnętrz</h3>
+          <p>Oferujemy kompleksowe wykończenia wnętrz, w tym gładzenie ścian, malowanie, tapetowanie, wykonywanie tynków dekoracyjnych oraz profesjonalne układanie podłóg.</p>
+          <a class="text-link" href="#kontakt">Zapytaj o wycenę ↗</a>
+        </div>
+      </article>
+
+      <article class="feature feature--flip container">
+        <figure class="feature-media" data-reveal>
+          <img src="img/ug.jpeg" alt="Usługi glazurnicze Team Jankowski" loading="lazy">
+        </figure>
+        <div class="feature-copy" data-reveal>
+          <span class="feature-num">02</span>
+          <h3>Usługi glazurnicze</h3>
+          <p>Świadczymy kompleksowe usługi glazurnicze, obejmujące układanie płytek ceramicznych, gresu oraz mozaiki w kuchniach, łazienkach i innych pomieszczeniach.</p>
+          <a class="text-link" href="#kontakt">Zapytaj o wycenę ↗</a>
+        </div>
+      </article>
+
+      <article class="feature container">
+        <figure class="feature-media" data-reveal>
+          <img src="img/po.jpeg" alt="Prace ogólnoremontowe Team Jankowski" loading="lazy">
+        </figure>
+        <div class="feature-copy" data-reveal>
+          <span class="feature-num">03</span>
+          <h3>Prace ogólnoremontowe</h3>
+          <p>Wykonujemy kompleksowe prace ogólnoremontowe, obejmujące modernizację i odświeżanie wnętrz, naprawy instalacji, wymianę podłóg oraz malowanie i wykończenie ścian.</p>
+          <a class="text-link" href="#kontakt">Zapytaj o wycenę ↗</a>
+        </div>
+      </article>
     </section>
+
+    <!-- Zakres prac -->
+    <section class="services section" id="zakres">
+      <div class="container">
+        <div class="services-top">
+          <p class="eyebrow" data-reveal><span class="num">03</span> Zakres prac</p>
+          <h2 data-reveal>Co dla Ciebie zrobimy</h2>
+          <p data-reveal>Kompleksowo lub etapami — dopasujemy zakres do Twojego remontu.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card" data-reveal><span class="service-index">01</span><p>Ogrodzenia</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">02</span><p>Ocieplenia budynków</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">03</span><p>Ocieplenia i adaptacja poddaszy</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">04</span><p>Prace glazurnicze</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">05</span><p>Kompleksowe remonty łazienek</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">06</span><p>Szpachlowanie, gipsowanie</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">07</span><p>Tapetowanie</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">08</span><p>Malowanie</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">09</span><p>Układanie podłóg, paneli, parkietów, winyli</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">10</span><p>Montaż drzwi</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+          <div class="service-card" data-reveal><span class="service-index">11</span><p>Wykończenia pod klucz</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Realizacje: przewijana galeria -->
+    <section class="showcase">
+      <div class="container showcase-head">
+        <p class="eyebrow" data-reveal><span class="num">04</span> Realizacje</p>
+        <h2 data-reveal>Nasze prace</h2>
+        <a class="text-link" href="gallery.html" data-reveal>Pełna galeria ↗</a>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-group">
+          <div class="marquee-card"><img src="img/1.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/2.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/3.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/4.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/5.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/6.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/7.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/8.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/9.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/10.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/11.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/12.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/13.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/14.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/15.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/16.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/17.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/18.jpg" alt="" loading="lazy"></div>
+          <div class="marquee-card"><img src="img/19.jpg" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opinia -->
+    <section class="quote section">
+      <div class="container">
+        <p class="eyebrow" data-reveal><span class="num">05</span> Opinia</p>
+        <blockquote data-reveal>Remont poszedł naprawdę sprawnie. Wszystko zrobione solidnie, bez kombinowania i na czas. Super kontakt i fajna ekipa — zdecydowanie polecam.</blockquote>
+        <p class="quote-author" data-reveal>Anna</p>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="contact section" id="kontakt">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">06</span> Kontakt</p>
+          <h2 class="contact-title" data-reveal>Napisz<br>do nas</h2>
+          <a class="contact-mail" href="mailto:p.jan.jankowski@gmail.com" data-reveal>p.jan.jankowski@gmail.com</a>
+          <p class="contact-hours" data-reveal>Pon–Pt · 7:00–17:00</p>
+        </div>
+
+        <ul class="contact-people">
+          <li class="contact-person" data-reveal>
+            <a href="tel:+48516132240"><span>Przemysław</span><strong>516 132 240</strong></a>
+          </li>
+          <li class="contact-person" data-reveal>
+            <a href="tel:+48792297688"><span>Krystian</span><strong>792 297 688</strong></a>
+          </li>
+          <li class="contact-person" data-reveal>
+            <a href="tel:+48793962814"><span>Bartosz</span><strong>793 962 814</strong></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-word">Team<br>Jankowski</p>
+      <div class="footer-meta">
+        <p>© <span data-year>2026</span> Team Jankowski</p>
+        <p>Starogard Gdański, Kociewie</p>
+        <p>Wykonanie: Y3.DESIGN</p>
+        <a href="#start">Do góry ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Wróć na górę">↑</button>
+
+  <script src="main.js"></script>
 </body>
 </html>

@@ -1,170 +1,163 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galeria</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
 
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="https://use.typekit.net/xrk0xzj.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="scrollImages.css">
-  <link rel="stylesheet" href="galleryStyle.css">
+  <title>Galeria realizacji — Team Jankowski</title>
+  <meta name="description" content="Zbiór realizacji Team Jankowski: remonty mieszkań, łazienki, glazura, wykończenia wnętrz i prace ogólnoremontowe w Starogardzie Gdańskim i okolicach.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jankowski.team/gallery.html">
 
-  <script src="script.js" defer></script>
-  <script src="scroll.js" defer></script>
+  <meta property="og:title" content="Galeria realizacji — Team Jankowski">
+  <meta property="og:description" content="Zbiór naszych realizacji remontowych.">
+  <meta property="og:image" content="https://jankowski.team/img2/1.jpg">
+  <meta property="og:url" content="https://jankowski.team/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("tj-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <nav>
-    <a href="index.html">
-      <p style="font-weight: 800;">TEAM JANKOWSKI</p>
-    </a>
-    <div class="container"></div>
-  </nav>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
 
-  <section id="gallery" style="margin-top: 4rem;">
-    <div class="Grid">
-      <h2>Galeria</h2>
-      <p>Zbiór naszych realizacji</p>
-      <div class="image-grid">
-        <img src="img2/1.jpg" id="gImg1" alt="">
-        <img src="img2/2.jpg" id="gImg2" alt="">
-        <img src="img2/3.jpg" id="gImg3" alt="">
-        <img src="img2/4.jpg" id="gImg4" alt="">
-        <img src="img2/5.jpg" id="gImg5" alt="">
-        <img src="img2/6.jpg" id="gImg6" alt="">
-        <img src="img2/7.jpg" id="gImg7" alt="">
-        <img src="img2/8.jpg" id="gImg8" alt="">
-        <img src="img2/9.jpg" id="gImg9" alt="">
-        <img src="img2/10.jpg" id="gImg10" alt="">
-        <img src="img2/11.jpg" id="gImg11" alt="">
-        <img src="img2/12.jpg" id="gImg12" alt="">
-        <img src="img2/13.jpg" id="gImg13" alt="">
-        <img src="img2/14.jpg" id="gImg14" alt="">
-        <img src="img2/15.jpg" id="gImg15" alt="">
-        <img src="img2/16.jpg" id="gImg16" alt="">
-        <img src="img2/17.jpg" id="gImg17" alt="">
-        <img src="img2/18.jpg" id="gImg18" alt="">
-        <img src="img2/19.jpg" id="gImg19" alt="">
-        <img src="img2/20.jpg" id="gImg20" alt="">
-        <img src="img2/21.jpg" id="gImg21" alt="">
-        <img src="img2/22.jpg" id="gImg22" alt="">
-        <img src="img2/23.jpg" id="gImg23" alt="">
-        <img src="img2/24.jpg" id="gImg24" alt="">
-        <img src="img2/25.jpg" id="gImg25" alt="">
-        <img src="img2/26.jpg" id="gImg26" alt="">
-        <img src="img2/27.jpg" id="gImg27" alt="">
-        <img src="img2/28.jpg" id="gImg28" alt="">
-        <img src="img2/29.jpg" id="gImg29" alt="">
-        <img src="img2/30.jpg" id="gImg30" alt="">
-        <img src="img2/31.jpg" id="gImg31" alt="">
-        <img src="img2/32.jpg" id="gImg32" alt="">
-        <img src="img2/33.jpg" id="gImg33" alt="">
-        <img src="img2/34.jpg" id="gImg34" alt="">
-        <img src="img2/35.jpg" id="gImg35" alt="">
-        <img src="img2/36.jpg" id="gImg36" alt="">
-        <img src="img2/37.jpg" id="gImg37" alt="">
-        <img src="img2/38.jpg" id="gImg38" alt="">
-        <img src="img2/39.jpg" id="gImg39" alt="">
-        <img src="img2/40.jpg" id="gImg40" alt="">
-        <img src="img2/41.jpg" id="gImg41" alt="">
-        <img src="img2/42.jpg" id="gImg42" alt="">
-        <img src="img2/43.jpg" id="gImg43" alt="">
-        <img src="img2/44.jpg" id="gImg44" alt="">
-        <img src="img2/45.jpg" id="gImg45" alt="">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Team Jankowski — strona główna">
+      <span class="brand-mark" aria-hidden="true">TJ</span>
+      <span class="brand-name">Team Jankowski</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Nawigacja główna">
+      <a href="index.html#uslugi">Usługi</a>
+      <a href="gallery.html" aria-current="page">Galeria</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Włącz tryb ciemny" aria-pressed="false">
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-btn__text">Menu</span>
+        <span class="menu-btn__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav aria-label="Menu mobilne">
+      <a href="index.html#uslugi">Usługi <span>01</span></a>
+      <a href="gallery.html">Galeria <span>02</span></a>
+      <a href="index.html#kontakt">Kontakt <span>03</span></a>
+    </nav>
+    <div class="menu-foot">
+      <a href="mailto:p.jan.jankowski@gmail.com">p.jan.jankowski@gmail.com</a>
+      <a href="tel:+48792297688">+48 792 297 688</a>
+      <p>Starogard Gdański i okolice<br>Pon–Pt, 7:00–17:00</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="page-head container">
+      <p class="eyebrow"><span class="num">05</span> Realizacje</p>
+      <h1 class="page-title">Galeria</h1>
+      <p class="page-sub">Zbiór naszych realizacji. Kliknij zdjęcie, aby zobaczyć je w pełnym rozmiarze.</p>
+    </header>
+
+    <section class="container" aria-label="Zdjęcia realizacji">
+      <div class="gallery-grid">
+        <figure class="gallery-item" tabindex="0"><img src="img2/1.jpg" alt="Realizacja Team Jankowski — zdjęcie 1" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/2.jpg" alt="Realizacja Team Jankowski — zdjęcie 2" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/3.jpg" alt="Realizacja Team Jankowski — zdjęcie 3" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/4.jpg" alt="Realizacja Team Jankowski — zdjęcie 4" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/5.jpg" alt="Realizacja Team Jankowski — zdjęcie 5" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/6.jpg" alt="Realizacja Team Jankowski — zdjęcie 6" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/7.jpg" alt="Realizacja Team Jankowski — zdjęcie 7" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/8.jpg" alt="Realizacja Team Jankowski — zdjęcie 8" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/9.jpg" alt="Realizacja Team Jankowski — zdjęcie 9" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/10.jpg" alt="Realizacja Team Jankowski — zdjęcie 10" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/11.jpg" alt="Realizacja Team Jankowski — zdjęcie 11" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/12.jpg" alt="Realizacja Team Jankowski — zdjęcie 12" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/13.jpg" alt="Realizacja Team Jankowski — zdjęcie 13" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/14.jpg" alt="Realizacja Team Jankowski — zdjęcie 14" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/15.jpg" alt="Realizacja Team Jankowski — zdjęcie 15" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/16.jpg" alt="Realizacja Team Jankowski — zdjęcie 16" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/17.jpg" alt="Realizacja Team Jankowski — zdjęcie 17" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/18.jpg" alt="Realizacja Team Jankowski — zdjęcie 18" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/19.jpg" alt="Realizacja Team Jankowski — zdjęcie 19" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/20.jpg" alt="Realizacja Team Jankowski — zdjęcie 20" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/21.jpg" alt="Realizacja Team Jankowski — zdjęcie 21" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/22.jpg" alt="Realizacja Team Jankowski — zdjęcie 22" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/23.jpg" alt="Realizacja Team Jankowski — zdjęcie 23" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/24.jpg" alt="Realizacja Team Jankowski — zdjęcie 24" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/25.jpg" alt="Realizacja Team Jankowski — zdjęcie 25" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/26.jpg" alt="Realizacja Team Jankowski — zdjęcie 26" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/27.jpg" alt="Realizacja Team Jankowski — zdjęcie 27" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/28.jpg" alt="Realizacja Team Jankowski — zdjęcie 28" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/29.jpg" alt="Realizacja Team Jankowski — zdjęcie 29" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/30.jpg" alt="Realizacja Team Jankowski — zdjęcie 30" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/31.jpg" alt="Realizacja Team Jankowski — zdjęcie 31" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/32.jpg" alt="Realizacja Team Jankowski — zdjęcie 32" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/33.jpg" alt="Realizacja Team Jankowski — zdjęcie 33" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/34.jpg" alt="Realizacja Team Jankowski — zdjęcie 34" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/35.jpg" alt="Realizacja Team Jankowski — zdjęcie 35" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/36.jpg" alt="Realizacja Team Jankowski — zdjęcie 36" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/37.jpg" alt="Realizacja Team Jankowski — zdjęcie 37" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/38.jpg" alt="Realizacja Team Jankowski — zdjęcie 38" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/39.jpg" alt="Realizacja Team Jankowski — zdjęcie 39" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/40.jpg" alt="Realizacja Team Jankowski — zdjęcie 40" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/41.jpg" alt="Realizacja Team Jankowski — zdjęcie 41" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/42.jpg" alt="Realizacja Team Jankowski — zdjęcie 42" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/43.jpg" alt="Realizacja Team Jankowski — zdjęcie 43" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/44.jpg" alt="Realizacja Team Jankowski — zdjęcie 44" loading="lazy"></figure>
+        <figure class="gallery-item" tabindex="0"><img src="img2/45.jpg" alt="Realizacja Team Jankowski — zdjęcie 45" loading="lazy"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-word">Team<br>Jankowski</p>
+      <div class="footer-meta">
+        <p>© <span data-year>2026</span> Team Jankowski</p>
+        <p>Starogard Gdański, Kociewie</p>
+        <p>Wykonanie: Y3.DESIGN</p>
+        <a href="index.html">Strona główna ↑</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="footer">
-    <footer>
-      <hr style="margin: 128px 0; border-color: rgba(0, 0, 0, 0.1); border-left: none;">
-      <p>TEAM <br> JANKOWSKI</p>
-      <p style="font-size: 0.6rem; font-weight: 400;">
-        © Copyright 2026 TEAM JANKOWSKI - Wykonanie: Y3.DESIGN
-      </p>
-    </footer>
-  </section>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Zamknij podgląd">×</button>
+    <button class="lightbox-arrow prev" type="button" aria-label="Poprzednie zdjęcie">❮</button>
+    <img class="lightbox-img" src="" alt="">
+    <button class="lightbox-arrow next" type="button" aria-label="Następne zdjęcie">❯</button>
+    <p class="lightbox-counter" aria-live="polite"></p>
+  </div>
 
-  <!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" aria-hidden="true">
-  <button type="button" class="lightbox-close">&times;</button>
-  <button type="button" class="lightbox-arrow left">&#10094;</button>
-  <img class="lightbox-img" src="" alt="Fullscreen preview">
-  <button type="button" class="lightbox-arrow right">&#10095;</button>
-</div>
-  
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.querySelector(".lightbox-img");
-  const closeBtn = document.querySelector(".lightbox-close");
-  const prevBtn = document.querySelector(".lightbox-arrow.left");
-  const nextBtn = document.querySelector(".lightbox-arrow.right");
-  const images = Array.from(document.querySelectorAll(".image-grid img"));
-
-  let currentIndex = 0;
-
-  function showImage(index) {
-    currentIndex = index;
-    lightboxImg.src = images[currentIndex].getAttribute("src");
-    lightboxImg.alt = images[currentIndex].getAttribute("alt") || "Fullscreen preview";
-  }
-
-  function openLightbox(index) {
-    showImage(index);
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("active");
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.src = "";
-    document.body.style.overflow = "";
-  }
-
-  function showPrevImage(e) {
-    if (e) e.stopPropagation();
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
-    showImage(currentIndex);
-  }
-
-  function showNextImage(e) {
-    if (e) e.stopPropagation();
-    currentIndex = (currentIndex + 1) % images.length;
-    showImage(currentIndex);
-  }
-
-  images.forEach((img, index) => {
-    img.addEventListener("click", function () {
-      openLightbox(index);
-    });
-  });
-
-  closeBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    closeLightbox();
-  });
-
-  prevBtn.addEventListener("click", showPrevImage);
-  nextBtn.addEventListener("click", showNextImage);
-
-  lightbox.addEventListener("click", function (e) {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (!lightbox.classList.contains("active")) return;
-
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") showPrevImage();
-    if (e.key === "ArrowRight") showNextImage();
-  });
-});
-</script>
+  <script src="main.js"></script>
 </body>
 </html>
