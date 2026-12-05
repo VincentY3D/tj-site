@@ -26,4 +26,6 @@ Modernizacja strony jankowski.team. Ten sam układ i treści, nowa warstwa wizua
 - Motyw ciemny, animacje wejścia, wsparcie `prefers-reduced-motion`.
 - Galeria z lightboxem (klawiatura: ← → Esc).
 - Poprawione SEO: canonical, Open Graph, poprawiony JSON-LD (`PostalAddress`, bez błędu składni).
+- Nowy loader daje czas grafikom na zaladowanie
 
+  
